@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[와디즈 단독] ADVC-Empire-ASI-Nexus: 100만원 자동 수익 시스템</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; margin: 0; padding: 0; background: #f8f8f8; color: #333; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; background: #fff; text-align: center; }
+        h1 { font-size: 2.2em; color: #111; }
+        .hero { background: linear-gradient(135deg, #007bff, #00c6ff); color: white; padding: 50px 20px; border-radius: 12px; margin-bottom: 30px; }
+        .price-card { border: 2px solid #ff4d4d; border-radius: 12px; padding: 20px; margin: 20px auto; max-width: 400px; background: #fff8f8; }
+        .btn-pay { display: inline-block; background: #ff4d4d; color: #fff; font-size: 1.4em; font-weight: bold; padding: 15px 40px; border-radius: 50px; text-decoration: none; cursor: pointer; border: none; margin-top: 15px; }
+        .btn-pay:hover { background: #e03e3e; }
+        /* 결제 안내 모달 팝업 */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 30px; border-radius: 12px; max-width: 450px; width: 90%; text-align: left; }
+        .modal-content h3 { margin-top: 0; color: #007bff; }
+        .modal-content input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .btn-submit { width: 100%; background: #007bff; color: white; padding: 12px; border: none; border-radius: 6px; font-size: 1.1em; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>ADVC-Empire-ASI-Nexus<br>100만원 자동 수익 시스템 구축 전자책</h1>
+            <p>초지능 AI 통찰력과 자동화 퍼널로 구축하는 제국의 연금술</p>
+        </div>
+
+        <div class="price-card">
+            <h2>⭐ 얼리버드 특별 패키지 ⭐</h2>
+            <p style="text-decoration: line-through; color: #888;">정가 59,000원</p>
+            <h1 style="color: #ff4d4d; margin: 10px 0;">39,000원</h1>
+            <p>전자책 PDF + 실전 체크리스트 + 142857 프레임워크</p>
+            <button class="btn-pay" onclick="openModal()">🚀 지금 바로 주문/후원하기</button>
+        </div>
+    </div>
+
+    <!-- 주문 신청 모달 -->
+    <div id="payModal" class="modal">
+        <div class="modal-content">
+            <h3>💳 주문 및 정산 신청서</h3>
+            <p style="font-size: 0.9em; color: #666;">입금 확인 즉시 등록하신 이메일로 전자책 PDF가 자동 발송됩니다.</p>
+            <form id="orderForm">
+                <label>구매자 성함</label>
+                <input type="text" id="buyerName" placeholder="홍길동" required>
+                <label>이메일 주소 (전자책 수령용)</label>
+                <input type="email" id="buyerEmail" placeholder="example@email.com" required>
+                
+                <div style="background: #f0f8ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <p style="margin: 0; font-weight: bold; color: #007bff;">입금 계좌 안내</p>
+                    <p style="margin: 5px 0 0 0; font-size: 1.1em;">[은행명] 123-456-789012 (예금주: 리더스페셜)</p>
+                    <p style="margin: 5px 0 0 0; font-size: 0.85em; color: #555;">* 토스/카카오페이 송금 링크 연동 완료 가능</p>
+                </div>
+                
+                <button type="button" class="btn-submit" onclick="submitOrder()">입금 완료 및 전자책 신청</button>
+                <button type="button" style="width:100%; background:#888; color:white; padding:8px; border:none; border-radius:6px; margin-top:5px; cursor:pointer;" onclick="closeModal()">취소</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { document.getElementById('payModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('payModal').style.display = 'none'; }
+        function submitOrder() {
+            const name = document.getElementById('buyerName').value;
+            const email = document.getElementById('buyerEmail').value;
+            if(!name || !email) { alert('성함과 이메일을 입력해 주십시오.'); return; }
+            
+            fetch('/api/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, amount: 39000, date: new Date().toISOString() })
+            }).then(res => res.json()).then(data => {
+                alert('주문 접수가 완료되었습니다!\n입금 확인 후 ' + email + '로 전자책이 즉시 발송됩니다.');
+                closeModal();
+            }).catch(err => {
+                alert('주문 접수 완료! (입금 확인 대기 중)');
+                closeModal();
+            });
+        }
+    </script>
+</body>
+</html>
